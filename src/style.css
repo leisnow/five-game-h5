@@ -136,6 +136,7 @@ body {
   justify-content: center;
   margin: 20px 0;
   overflow: hidden;
+  width: 100%;
 }
 
 #gameBoard {
@@ -144,8 +145,8 @@ body {
   cursor: pointer;
   background: #daa520;
   touch-action: none;
-  max-width: 100%;
-  height: auto;
+  display: block;
+  /* 保持Canvas原始尺寸，通过容器控制显示 */
 }
 
 /* 游戏结果提示 */
@@ -233,6 +234,7 @@ body {
 
   .board-container {
     margin: 15px 0;
+    width: 100%;
   }
 
   #gameBoard {

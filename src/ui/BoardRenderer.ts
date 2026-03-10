@@ -241,14 +241,26 @@ export class BoardRenderer {
 
   /**
    * 将屏幕坐标转换为棋盘坐标
-   * @param x - 屏幕X坐标
-   * @param y - 屏幕Y坐标
+   * @param x - 屏幕X坐标（相对于canvas显示区域）
+   * @param y - 屏幕Y坐标（相对于canvas显示区域）
    * @returns 棋盘坐标 {row, col}
    */
   screenToBoard(x: number, y: number): { row: number; col: number } {
     const { cellSize, padding } = this.config;
-    const col = Math.round((x - padding) / cellSize);
-    const row = Math.round((y - padding) / cellSize);
+
+    // 获取Canvas的实际尺寸和显示尺寸的比例
+    const rect = this.canvas.getBoundingClientRect();
+    const scaleX = this.canvas.width / rect.width;
+    const scaleY = this.canvas.height / rect.height;
+
+    // 将屏幕坐标转换为Canvas内部坐标
+    const canvasX = x * scaleX;
+    const canvasY = y * scaleY;
+
+    // 转换为棋盘坐标
+    const col = Math.round((canvasX - padding) / cellSize);
+    const row = Math.round((canvasY - padding) / cellSize);
+
     return { row, col };
   }
 }
